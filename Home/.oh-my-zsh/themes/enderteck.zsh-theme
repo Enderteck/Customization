@@ -1,5 +1,5 @@
 # ==============================================================================
-#  enderteck.zsh-theme — thème oh-my-zsh personnalisé
+#  enderteck.zsh-theme — Thème oh-my-zsh personnel
 # ==============================================================================
 #
 #  Rendu visé (terminal de 89 colonnes, soit des lignes de 88 : COLUMNS - 1) :
@@ -132,8 +132,8 @@ fi
 # Pour ajouter un terminal : une ligne dans le tableau ci-dessous
 # (clé en minuscules = valeur de TERM_PROGRAM ou nom du processus).
 
-typeset -gA _enderteck_terminals
-_enderteck_terminals=(
+typeset -gA _known_terminals
+_known_terminals=(
   'ghostty'               'Ghostty'
   'kitty'                 'Kitty'
   'wezterm'               'WezTerm'
@@ -163,7 +163,7 @@ _enderteck_terminals=(
   'tmux'                  'Tmux'
 )
 
-function _enderteck_terminal_name {
+function _get_terminal_name {
   local key="" cand
 
   # 0. Nom forcé dans les réglages
@@ -185,8 +185,8 @@ function _enderteck_terminal_name {
 
   # 2. Clé trouvée ci-dessus, puis TERM_PROGRAM, puis TERM sans le préfixe « xterm- »
   for cand in $key ${(L)TERM_PROGRAM} ${${(L)TERM}#xterm-}; do
-    if [[ -n ${_enderteck_terminals[$cand]} ]]; then
-      print -r -- "${_enderteck_terminals[$cand]}"
+    if [[ -n ${_known_terminals[$cand]} ]]; then
+      print -r -- "${_known_terminals[$cand]}"
       return
     fi
   done
@@ -207,8 +207,8 @@ function _enderteck_terminal_name {
     esac
   done
   if [[ -n $found ]]; then
-    if [[ -n ${_enderteck_terminals[$found]} ]]; then
-      print -r -- "${_enderteck_terminals[$found]}"
+    if [[ -n ${_known_terminals[$found]} ]]; then
+      print -r -- "${_known_terminals[$found]}"
       return
     fi
     # Connexion SSH, systemd… : ce n'est pas un terminal, on passe au repli
@@ -223,7 +223,7 @@ function _enderteck_terminal_name {
 }
 
 # « % » est spécial dans un prompt : on le double par sécurité.
-PR_TERMNAME=$(_enderteck_terminal_name)
+PR_TERMNAME=$(_get_terminal_name)
 PR_TERMNAME=${PR_TERMNAME//\%/%%}
 
 
@@ -244,7 +244,7 @@ PR_TERMNAME=${PR_TERMNAME//\%/%%}
 # stoppée (seuil de charge, batterie pleine), remplacer le test sur « Charging »
 # par : [[ $(<$bat/status) == (Charging|Full|Not charging) ]]
 
-function _enderteck_battery {
+function _battery_module {
   _THEME_BAT_PCT=""
   _THEME_BAT_CHARGING=0
 
@@ -334,7 +334,7 @@ function theme_precmd {
   done
 
   # (b) Batterie : affichée seulement si une batterie existe
-  _enderteck_battery
+  _battery_module
   PR_BATSEG=""
   if [[ -n $_THEME_BAT_PCT ]]; then
     local bat_icon=""
