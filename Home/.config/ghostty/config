@@ -4,27 +4,28 @@
 # Colors
 foreground = #FF7800
 background = #000000
-selection-background = #432000
-selection-foreground = #FFA656
+selection-background = #784312
+selection-foreground = #FB973E
 cursor-style = bar
 cursor-color = #FF7800
 cursor-text = #1a1200
 palette = 0=#9B5200
 palette = 1=#ff6a00
-palette = 2=#ffb000
-palette = 3=#ffc742
-palette = 4=#ff8c00
+palette = 2=#FF9E00
+palette = 3=#FFB242
+palette = 4=#FF7600
 palette = 5=#ffa033
-palette = 6=#ffd27f
-palette = 7=#ffd9a0
-palette = 8=#8A5900
+palette = 6=#FFC87F
+palette = 7=#FFC083
+palette = 8=#A25C00
 palette = 9=#ff8a1e
-palette = 10=#ffc742
-palette = 11=#ffe08a
+palette = 10=#FFA938
+palette = 11=#FFCB6E
 palette = 12=#ffab3d
 palette = 13=#ffc266
-palette = 14=#ffe3b0
-palette = 15=#fff0d6
+palette = 14=#FFD4B0
+palette = 15=#FFE6D5
+palette = 94=#925E00
 
 # Appearance
 font-family = Monocraft
