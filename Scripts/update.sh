@@ -93,62 +93,12 @@ echo "🔄 Mise à jour Gale..."
 
     if confirm "Voulez-vous mettre à jour le thème Gnome (Orchis) ?"; then
         # --- Configuration ---
-	# Modifiez ces variables pour changer le thème ou les options d'installation.
-	GNOME_THEME_URL="https://github.com/vinceliuice/orchis-theme.git"
-	GNOME_THEME_INSTALL_OPTIONS="-t orange -c dark -s standard -i fedora -l -f --tweaks solid black submenu"
-	GNOME_THEME_SOURCE_DIR="$HOME/Orchis-theme-source"
-	GNOME_THEME_COLOR_FILE_PATH="gtkrc.sh"
-	GNOME_THEME_PATCHING_SCRIPT_PATH="$HOME/Git/Gnome-Theming/Scripts"
+	# Modifiez ces variables pour changer le chemin du script d'installation.
+	GNOME_THEME_INSTALL_SCRIPT_PATH="$HOME/Git/Customization/Scripts/install_orchis.sh"
 	
 	# --- Début du script ---
 	echo "🎨 Démarrage de l'installation du thème GTK Orchis."
-
-	# 1. TÉLÉCHARGEMENT
-	echo "🌐 Clonage de la dernière version du thème depuis GitHub..."
-	
-	# On supprime l'ancien dossier source s'il existe pour garantir une version propre.
-	if [ -d "$GNOME_THEME_SOURCE_DIR" ]; then
-	    echo "   - Ancien dossier source trouvé. Suppression..."
-	    rm -rf "$GNOME_THEME_SOURCE_DIR"
-	fi
-	
-	git clone "$GNOME_THEME_URL" "$GNOME_THEME_SOURCE_DIR"
-	cd "$GNOME_THEME_SOURCE_DIR"
-	echo "✅ Téléchargement terminé."
-	echo "" # Ligne vide pour l'aération
-	
-	# 2. MODIFICATION DE LA COULEUR
-	echo "🖌️  Modification de la couleur orange par défaut dans les fichiers sources..."
-	# La commande 'sed' cherche et remplace les codes couleurs directement dans le fichier SCSS.
-	# L'option '-i' modifie le fichier sur place.
-	sed -i 's/#F57C00/#FF7800/g' "$GNOME_THEME_COLOR_FILE_PATH"
-	sed -i 's/#FB8C00/#FF7800/g' "$GNOME_THEME_COLOR_FILE_PATH"
-	echo "✅ Couleurs modifiées en '#FF7800'."
-	echo ""
-	
-	# 3. INSTALLATION DU THÈME
-	echo "🚀 Lancement de l'installation du thème avec les options spécifiées..."
-	echo "   Options: $GNOME_THEME_INSTALL_OPTIONS"
-	./install.sh $GNOME_THEME_INSTALL_OPTIONS
-	echo "✅ Thème installé avec succès."
-	echo ""
-	
-	# 4. PATCH POUR GNOME 50
-	echo "Application du patch de compatibilité"
-	cd "$GNOME_THEME_PATCHING_SCRIPT_PATH"
-	python ./Patchorchis.py
-	echo "✅ Thème patché avec succès."
-	
-	# 4. NETTOYAGE
-	echo "🧹 Nettoyage des fichiers source téléchargés..."
-	cd "$HOME"
-	rm -rf "$GNOME_THEME_SOURCE_DIR"
-	echo "✅ Dossier source supprimé."
-	echo ""
-	
-	# --- Fin du script ---
-	echo "🎉 Terminé ! Le thème Orchis est installé et personnalisé."
-        echo ""
+	bash $GNOME_THEME_INSTALL_SCRIPT_PATH
     else
         echo "⏭️  Thème d'icônes ignoré."
     fi

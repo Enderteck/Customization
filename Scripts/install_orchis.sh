@@ -435,7 +435,7 @@ main() {
 
     echo
     echo "🎉 Terminé ! Orchis est installé et personnalisé."
-    echo "   Relancez les applications GTK4 (GNOME Builder…) pour appliquer les changements."
+    echo "   Relancez les applications GTK pour appliquer les changements."
 }
 
 # Ne lance main() que si le fichier est exécuté (pas s'il est « sourcé »).
